@@ -74,12 +74,16 @@ class Client extends BaseController
         $session = session();
         $data['TitreDeLaPage'] = 'Historique de réservation';
 
-        $noclient = $session->get('noclient');
+       // $noclient = $session->get('noclient');
 
+        $pager = \Config\Services::pager();
+        //var_dump($session->get('NOCLIENT'));
         $modelReservation = new ModeleReservation();
-        $data['leshistoriques'] = $modelReservation->getAllReservation($noclient, 3);
+        $data['leshistoriques'] = $modelReservation->getAllReservation($session->get('NOCLIENT'));
         $data['pager'] = $modelReservation->pager;
-
+        //var_dump($data['leshistoriques']);
+        //var_dump($data['pager']);
+        //die();
         return view('Templates/Header')
             . view('Client/vue_HistoriqueReservation', $data)
             . view('Templates/Footer');

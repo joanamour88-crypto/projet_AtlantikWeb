@@ -3,7 +3,7 @@ namespace App\Models;
 use CodeIgniter\Model;
 
 class ModeleReservation extends Model{
-    protected $table = 'reservation';
+    protected $table = 'reservation r';
     protected $primaryKey = 'NORESERVATION';
     protected $useAutoIncrement = true;
     protected $returnType = 'object';
@@ -17,7 +17,6 @@ class ModeleReservation extends Model{
         ->join('port p', 'l.NOPORT_DEPART = p.NOPORT', 'inner')
         ->join('port po', 'l.NOPORT_ARRIVEE = po.NOPORT', 'inner')
         ->where('NOCLIENT', $noclient)
-        ->get()
-        ->getResult();
+        ->paginate(3);
     }
 }

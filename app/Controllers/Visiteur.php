@@ -180,6 +180,7 @@ class Visiteur extends BaseController
         if ($utilisateurRetourne != null) {
             $session->set('MEL', $utilisateurRetourne->MEL);
             $session->set('PRENOM', $utilisateurRetourne->PRENOM);
+            $session->set('NOCLIENT', $utilisateurRetourne->NOCLIENT);
             $data['Mail'] = $Mail;
             echo view('Templates/Header', $data);
             echo view('Visiteur/vue_ConnexionReussie');

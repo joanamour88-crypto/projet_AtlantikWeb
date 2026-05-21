@@ -42,11 +42,5 @@
         }
         ?>
     </table>
-    <ul class="pagination justify-content-center">
-        <li class="page-item"><a class="page-link" href=<?= $pager ?>>Previous</a></li>
-        <li class="page-item"><a class="page-link" href=<?= $pager ?>>1</a></li>
-        <li class="page-item"><a class="page-link" href=<?= $pager ?>>2</a></li>
-        <li class="page-item"><a class="page-link" href=<?= $pager ?>>3</a></li>
-        <li class="page-item"><a class="page-link" href=<?= $pager ?>>Next</a></li>
-    </ul>
+    <?=$pager->links();?>
 </div>
