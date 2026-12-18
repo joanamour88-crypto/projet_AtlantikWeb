@@ -38,3 +38,13 @@ $routes->match(['get','post'],'modifcompte', 'Client::ModifCompte');
 
 ////////////////////// UC 10 ///////////////////////////
 $routes->match(['get','post'],'historiquereservation', 'Client::HistoriqueReservation');
+
+////////////////////// UC Android ///////////////////////////
+$routes->get('reservations/new', 'Reservation::new');
+$routes->post('reservations', 'Reservation::create');
+$routes->get('reservations', 'Reservation::index');
+$routes->get('reservations/(:segment)', 'Reservation::show/$1');
+$routes->get('reservations/(:segment)/edit', 'Reservation::edit/$1');
+$routes->put('reservations/(:segment)', 'Reservation::update/$1');
+$routes->patch('reservations/(:segment)', 'Reservation::update/$1');
+$routes->delete('reservations/(:segment)', 'Reservation::delete/$1');

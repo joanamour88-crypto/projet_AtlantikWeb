@@ -8,15 +8,23 @@ class ModeleReservation extends Model{
     protected $useAutoIncrement = true;
     protected $returnType = 'object';
     protected $allowedFields = ['NORESERVATION','NOTRAVERSEE', 'NOCLIENT', 'DATEHEURE', 'MONTANTTOTAL', 'PAYE', 'MODEREGLEMENT'];
+    // public function getAllReservation($noclient)
 
-    public function getAllReservation($noclient)
+    public function getAllReservation()
     {
-        return $this->select('NORESERVATION, DATEHEURE, p.NOPORT as portdep, po.NOPORT as portarr, t.DATEHEUREDEPART, MONTANTTOTAL, PAYE')
+        
+        $resultat = $this->select('r.NORESERVATION, r.DATEHEURE, p.NOM as portdep, po.NOM as portarr, t.DATEHEUREDEPART, r.MONTANTTOTAL, r.PAYE')
         ->join('traversee t', 'r.NOTRAVERSEE = t.NOTRAVERSEE', 'inner')
         ->join('liaison l', 't.NOLIAISON = l.NOLIAISON', 'inner')
         ->join('port p', 'l.NOPORT_DEPART = p.NOPORT', 'inner')
-        ->join('port po', 'l.NOPORT_ARRIVEE = po.NOPORT', 'inner')
-        ->where('NOCLIENT', $noclient)
-        ->paginate(3);
+        ->join('port po', 'l.NOPORT_ARRIVEE = po.NOPORT', 'inner');
+
+        //var_dump($resultat);
+        //die();
+
+        return $resultat->get()->getResult();
+
+        // ->where('NOCLIENT', $noclient)
+        // ->paginate(3);
     }
 }
